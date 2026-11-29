@@ -1,9 +1,12 @@
 # Kubilitics site: launch checklist
 
-Build: `npm install && npm run build` → upload everything in `dist/` (including the hidden `.htaccess`) to the web root of kubilitics.com.
+Hosting: GitHub Pages via `.github/workflows/deploy.yml` (auto-deploys on every push to `main`). DNS stays at cheaphosty (mail lives there).
+One-time: repo Settings → Pages → Source = **GitHub Actions**, Custom domain = `kubilitics.com`, then tick **Enforce HTTPS** when it appears.
+DNS: apex A records 185.199.108.153 / .109.153 / .110.153 / .111.153, `www` CNAME → kubilitics.github.io. Mail: MX → mail.kubilitics.com, `mail` A → 65.21.233.97 (do not point MX at the apex).
+`.htaccess` is ignored by Pages (HTTPS and www redirects are handled by GitHub).
 
 ## 1. Deploy and verify (10 min)
-- [ ] Upload `dist/` to the host (replaces the old Next.js export)
+- [ ] Merge the PR; confirm the Deploy workflow is green
 - [ ] `curl -I http://kubilitics.com/` → 301 to https
 - [ ] `curl -I https://www.kubilitics.com/` → 301 to https://kubilitics.com/
 - [ ] https://kubilitics.com/robots.txt, /sitemap-index.xml, /llms.txt, /llms-full.txt all return 200
