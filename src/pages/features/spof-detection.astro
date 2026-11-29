@@ -1,0 +1,26 @@
+---
+import ContentPage from '../../layouts/ContentPage.astro';
+const faqs = [
+  { q: 'What is a single point of failure in Kubernetes?', a: 'A resource whose failure takes down something that has no alternative path: a one-replica Deployment behind a Service, a node hosting the only copy of a workload, or a shared ConfigMap that many workloads depend on.' },
+  { q: 'How does Kubilitics detect SPOFs?', a: 'Two checks. A topological check finds articulation points in the dependency graph (Tarjan’s algorithm): nodes whose removal disconnects the graph. A capacity check flags workloads with too few replicas and no HPA or PodDisruptionBudget.' },
+  { q: 'Does it flag DaemonSets as SPOFs?', a: 'No. DaemonSet pods run one per node by design, so they are excluded from SPOF findings to avoid false positives.' },
+  { q: 'Does it tell me how to fix a SPOF?', a: 'Yes. Each finding includes the reason (for example articulation point, single replica, missing PDB or HPA) and remediation suggestions.' },
+];
+---
+<ContentPage
+  title="Kubernetes Single Point of Failure (SPOF) Detection | Kubilitics"
+  description="Find Kubernetes single points of failure automatically: graph articulation points, single-replica workloads, missing PDBs and HPAs, with remediation advice."
+  path="/features/spof-detection/" h1="Kubernetes single point of failure detection"
+  crumbs={[{ name: 'Features', href: '/features/' }]} schema="TechArticle" published="2026-11-29" modified="2026-11-29" image="/og/spof-detection.png"
+  answer="A Kubernetes single point of failure is a resource whose loss takes something down with no fallback. Kubilitics finds them with two checks: graph articulation points in your dependency graph, and capacity checks for single-replica workloads without an HPA or PodDisruptionBudget."
+  {faqs}>
+  <h2>Two complementary checks</h2>
+  <h3>1. Topological: articulation points</h3>
+  <p>Kubilitics builds a dependency graph of the cluster and runs Tarjan’s articulation-point algorithm. A node is an articulation point when removing it disconnects part of the graph. Examples: a shared ConfigMap consumed by many workloads, or a node that is the only scheduling target for a set of pods.</p>
+  <h3>2. Capacity: replicas, HPA and PDB</h3>
+  <p>Workloads with one replica, no HorizontalPodAutoscaler and no PodDisruptionBudget are flagged as capacity SPOFs. Resource kinds that do not have a replica concept, such as ConfigMaps, are not capacity-scored, so they are not reported as false positives.</p>
+  <h2>Findings you can act on</h2>
+  <p>Every SPOF includes the reason it was flagged and remediation suggestions, such as adding replicas, an HPA, or a PDB. Findings feed into <a href="/features/risk-ranking/">namespace risk ranking</a> and the <a href="/features/blast-radius/">blast radius</a> score for the same resource.</p>
+  <h2>Avoiding noise</h2>
+  <p>DaemonSet pods (CNI, kube-proxy and similar) are excluded because they run on every node by design. Services are evaluated through the workload they select, so a Service is not rated as resilient just because the object itself exists.</p>
+</ContentPage>

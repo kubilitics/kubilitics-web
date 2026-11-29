@@ -1,0 +1,24 @@
+---
+import ContentPage from '../../layouts/ContentPage.astro';
+const items = [
+  ['/features/blast-radius/', 'Blast radius', 'See what breaks if a resource fails or changes, with criticality scores and failure simulation.'],
+  ['/features/spof-detection/', 'SPOF detection', 'Articulation points, single replicas and missing PDB/HPA, with remediation.'],
+  ['/features/topology/', 'Topology', 'Five interactive views of your cluster, exportable to PNG, SVG, JSON, CSV.'],
+  ['/features/risk-ranking/', 'Risk ranking', 'Namespaces ranked by worst-case risk with named findings.'],
+];
+---
+<ContentPage title="Kubilitics Features: Blast Radius, SPOFs, Topology, Risk"
+  description="What Kubilitics does: blast radius analysis, single point of failure detection, topology, risk ranking, multi-cluster management and 70+ resource types."
+  path="/features/" h1="Kubilitics features" schema="WebPage"
+  answer="Kubilitics combines a multi-cluster Kubernetes manager with an intelligence layer: blast radius, single point of failure detection, topology and risk ranking.">
+  <div class="grid">{items.map(([h, t, d]) => <a class="card" href={h}><h3>{t}</h3><p>{d}</p></a>)}</div>
+  <h2>Also included</h2>
+  <ul>
+    <li><strong>Multi-cluster:</strong> Docker Desktop, EKS, AKS, GKE, k3s/k3d, kind, Minikube and Rancher/RKE2 through kubeconfig contexts.</li>
+    <li><strong>70+ resource types:</strong> workloads, networking, storage, config, RBAC, CRDs with auto-discovery.</li>
+    <li><strong>Desktop and in-cluster:</strong> a signed desktop app, or a Helm chart for team browser access.</li>
+    <li><strong>AI assistant:</strong> ask about your cluster in plain English; it runs live tools against your cluster.</li>
+    <li><strong>kcli and terminal:</strong> a kubectl wrapper with context management, plus an in-app shell.</li>
+    <li><strong>Security:</strong> OIDC/SAML SSO, RBAC roles, audit logging with CSV export, API keys and MFA.</li>
+  </ul>
+</ContentPage>

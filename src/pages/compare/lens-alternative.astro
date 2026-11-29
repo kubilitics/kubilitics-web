@@ -1,0 +1,24 @@
+---
+import ContentPage from '../../layouts/ContentPage.astro';
+---
+<ContentPage title="Lens Alternative: Open-Source Kubernetes UI | Kubilitics" description="Looking for a Lens alternative? Kubilitics is an open-source Kubernetes desktop and in-cluster platform with blast radius, SPOF detection and topology." path="/compare/lens-alternative/" h1="A Lens alternative: Kubilitics" crumbs={[{ name: 'Compare', href: '/compare/' }]}
+  schema="WebPage" published="2026-11-29" modified="2026-11-29"
+  answer="Kubilitics is an Apache-2.0 open-source alternative to Lens for managing Kubernetes clusters. Beyond cluster browsing it adds blast radius analysis, single point of failure detection and risk ranking, and it can also run in-cluster for browser access.">
+  <table><tr><th></th><th>Kubilitics</th><th>Lens</th></tr>
+  <tr><td>License</td><td>Apache-2.0, source on GitHub</td><td>Lens Desktop is distributed under its own terms; check current licensing</td></tr>
+  <tr><td>Form factor</td><td>Desktop app and Helm in-cluster web</td><td>Desktop application</td></tr>
+  <tr><td>Multi-cluster</td><td>Yes, via kubeconfig</td><td>Yes</td></tr>
+  <tr><td>Blast radius and failure simulation</td><td>Built in</td><td>Not a documented core feature</td></tr>
+  <tr><td>SPOF detection and risk ranking</td><td>Built in</td><td>Not a documented core feature</td></tr>
+  <tr><td>Topology export</td><td>PNG, SVG, JSON, CSV</td><td>See Lens documentation</td></tr></table>
+  <h2>Choose Kubilitics when</h2>
+  <ul>
+    <li>You want to know what a change or failure will affect before it happens.</li>
+    <li>You want single point of failure findings and risk ranking without building dashboards.</li>
+    <li>You want one open-source tool for both a desktop app and a team Helm deployment.</li>
+  </ul>
+  <h2>Choose Lens when</h2>
+  <ul><li>You are already productive in Lens and only need day-to-day cluster browsing.</li><li>You rely on a Lens extension that has no equivalent elsewhere.</li></ul>
+  <p class="muted">Information about other products comes from their public documentation and may change. Found an error? <a href="https://github.com/vellankikoti/kubilitics/issues" rel="noopener">Tell us</a>.</p>
+  <p><a class="btn" href="/download/">Try Kubilitics free</a></p>
+</ContentPage>

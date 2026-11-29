@@ -1,0 +1,52 @@
+---
+import Base from './Base.astro';
+import { SITE } from '../data/site';
+interface Faq { q: string; a: string }
+interface Crumb { name: string; href: string }
+interface Props {
+  title: string; description: string; path: string; h1: string;
+  answer?: string;            // 1–2 sentence direct answer, shown at top (AI/snippet friendly)
+  crumbs?: Crumb[]; faqs?: Faq[];
+  schema?: 'Article' | 'TechArticle' | 'WebPage' | 'AboutPage';
+  published?: string; modified?: string; image?: string; wide?: boolean;
+}
+const { title, description, path, h1, answer, crumbs = [], faqs = [], schema = 'WebPage', published, modified, image } = Astro.props;
+const url = new URL(path, SITE.url).href;
+const allCrumbs = [{ name: 'Home', href: '/' }, ...crumbs, { name: h1, href: path }];
+const ld: object[] = [
+  {
+    '@context': 'https://schema.org', '@type': schema, '@id': `${url}#page`, url, name: title, headline: h1, description,
+    isPartOf: { '@id': `${SITE.url}/#website` }, publisher: { '@id': `${SITE.url}/#org` },
+    author: { '@id': `${SITE.url}/#org` },
+    ...(published ? { datePublished: published } : {}), dateModified: modified ?? published ?? SITE.latestVersionDate,
+    image: new URL(image ?? '/og/default.png', SITE.url).href, inLanguage: 'en',
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: allCrumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.href, SITE.url).href })),
+  },
+];
+if (faqs.length) ld.push({
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+});
+---
+<Base {title} {description} {path} jsonLd={ld} type={schema === 'WebPage' ? 'website' : 'article'} {published} {modified} {image}>
+  <div class="wrap">
+    <article class="prose">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        {allCrumbs.slice(0, -1).map((c) => <><a href={c.href}>{c.name}</a> / </>)}<span>{h1}</span>
+      </nav>
+      <h1>{h1}</h1>
+      {(published || modified) && <p class="meta">{published && <>Published {published}</>}{modified && <> · Updated <time datetime={modified}>{modified}</time></>}</p>}
+      {answer && <p class="answer">{answer}</p>}
+      <slot />
+      {faqs.length > 0 && (
+        <section>
+          <h2>Frequently asked questions</h2>
+          {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+        </section>
+      )}
+    </article>
+  </div>
+</Base>

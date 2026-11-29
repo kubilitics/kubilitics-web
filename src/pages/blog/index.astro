@@ -1,0 +1,10 @@
+---
+import { getCollection } from 'astro:content';
+import ContentPage from '../../layouts/ContentPage.astro';
+const posts = (await getCollection('blog')).sort((a, b) => b.data.published.localeCompare(a.data.published));
+---
+<ContentPage title="Kubilitics Blog: Kubernetes Blast Radius, SPOFs and Resilience" description="Practical articles on Kubernetes blast radius, single points of failure, node drains and risk ranking."
+  path="/blog/" h1="Kubilitics blog" schema="WebPage" modified={posts[0]?.data.published}>
+  <div class="grid">{posts.map((p) => <a class="card" href={`/blog/${p.id}/`}><h3>{p.data.title}</h3><p>{p.data.description}</p></a>)}</div>
+  <p><a href="/rss.xml">RSS feed</a></p>
+</ContentPage>

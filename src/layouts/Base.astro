@@ -1,0 +1,96 @@
+---
+import { SITE, NAV } from '../data/site';
+import '../styles/global.css';
+interface Props {
+  title: string;
+  description: string;
+  path: string;            // e.g. "/features/blast-radius/"
+  type?: 'website' | 'article';
+  image?: string;          // absolute path under /og/
+  jsonLd?: object[];
+  published?: string;
+  modified?: string;
+  noindex?: boolean;
+}
+const { title, description, path, type = 'website', image = '/og/default.png', jsonLd = [], published, modified, noindex = false } = Astro.props;
+const canonical = new URL(path, SITE.url).href;
+const ogImage = new URL(image, SITE.url).href;
+const org = {
+  '@context': 'https://schema.org', '@type': 'Organization', '@id': `${SITE.url}/#org`,
+  name: SITE.name, url: SITE.url, logo: `${SITE.url}/brand/logo.png`, sameAs: SITE.sameAs,
+};
+const website = {
+  '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE.url}/#website`,
+  name: SITE.name, url: SITE.url, publisher: { '@id': `${SITE.url}/#org` },
+};
+const graph = [org, website, ...jsonLd];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+    <meta name="theme-color" content="#0b1020" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+    <link rel="alternate" type="application/rss+xml" href="/rss.xml" title="Kubilitics blog" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    {published && <meta property="article:published_time" content={published} />}
+    {modified && <meta property="article:modified_time" content={modified} />}
+    {graph.map((g) => <script type="application/ld+json" set:html={JSON.stringify(g)} />)}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap bar">
+        <a class="brand" href="/"><img src="/brand/logo-mark-rounded.png" alt="" width="28" height="28" /> <span>Kubilitics</span></a>
+        <nav aria-label="Primary">
+          {NAV.map((n) => <a href={n.href} class:list={[{ active: path.startsWith(n.href) && n.href !== '/' }]}>{n.label}</a>)}
+        </nav>
+        <a class="btn small" href={SITE.repo} rel="noopener">GitHub</a>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap cols">
+        <div>
+          <strong>Kubilitics</strong>
+          <p>{SITE.tagline}. Open source, {SITE.license}.</p>
+          <p class="muted">Latest release v{SITE.latestVersion} ({SITE.latestVersionDate})</p>
+        </div>
+        <div><h4>Product</h4>
+          <a href="/features/blast-radius/">Blast radius</a><a href="/features/spof-detection/">SPOF detection</a>
+          <a href="/features/topology/">Topology</a><a href="/features/risk-ranking/">Risk ranking</a>
+        </div>
+        <div><h4>Learn</h4>
+          <a href="/docs/">Docs</a><a href="/blog/">Blog</a><a href="/glossary/">Glossary</a><a href="/changelog/">Changelog</a>
+        </div>
+        <div><h4>Compare</h4>
+          <a href="/compare/lens-alternative/">Lens alternative</a><a href="/compare/headlamp-vs-kubilitics/">Headlamp vs Kubilitics</a>
+          <a href="/compare/aptakube-alternative/">Aptakube alternative</a>
+        </div>
+        <div><h4>Project</h4>
+          <a href="/about/">About</a><a href="/facts/">Facts</a><a href={SITE.repo} rel="noopener">GitHub</a><a href="/llms.txt">llms.txt</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

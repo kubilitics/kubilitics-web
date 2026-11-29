@@ -1,0 +1,19 @@
+---
+import ContentPage from '../layouts/ContentPage.astro';
+import { SITE } from '../data/site';
+---
+<ContentPage title="About Kubilitics: Open-Source Kubernetes Intelligence" description="What Kubilitics is, why it exists, and how it is built: Go backend, React frontend, Tauri desktop app and a Helm chart. Apache-2.0."
+  path="/about/" h1="About Kubilitics" schema="AboutPage" modified="2026-11-29"
+  answer="Kubilitics is an open-source (Apache-2.0) Kubernetes platform that turns a cluster’s live state into a dependency graph and uses it to show blast radius, find single points of failure and rank risk.">
+  <h2>Why it exists</h2>
+  <p>Most Kubernetes tools show you resources. During an incident or a risky change you need relationships: what depends on this, and what happens if it goes away. Kubilitics is built around that question.</p>
+  <h2>How it is built</h2>
+  <ul>
+    <li><strong>Backend:</strong> Go service using client-go informers, a REST and WebSocket API, and a graph engine.</li>
+    <li><strong>Frontend:</strong> React, TypeScript, React Flow and ELK layout.</li>
+    <li><strong>Desktop:</strong> Tauri app with the backend bundled as a sidecar. macOS, Windows and Linux.</li>
+    <li><strong>Deployment:</strong> Helm chart for in-cluster team use.</li>
+  </ul>
+  <h2>Links</h2>
+  <ul><li><a href={SITE.repo} rel="noopener">Source code on GitHub</a></li><li><a href={SITE.releases} rel="noopener">Releases</a></li><li><a href="/facts/">Quick facts</a></li></ul>
+</ContentPage>

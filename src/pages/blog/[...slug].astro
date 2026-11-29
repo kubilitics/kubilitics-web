@@ -1,0 +1,15 @@
+---
+import { getCollection, render } from 'astro:content';
+import ContentPage from '../../layouts/ContentPage.astro';
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((p) => ({ params: { slug: p.id }, props: { post: p } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+---
+<ContentPage title={d.title} description={d.description} path={`/blog/${post.id}/`} h1={d.title}
+  crumbs={[{ name: 'Blog', href: '/blog/' }]} schema="Article" answer={d.answer} published={d.published} modified={d.modified ?? d.published} faqs={d.faqs}>
+  <Content />
+</ContentPage>

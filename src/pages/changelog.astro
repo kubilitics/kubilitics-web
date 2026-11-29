@@ -1,0 +1,16 @@
+---
+import ContentPage from '../layouts/ContentPage.astro';
+import { SITE } from '../data/site';
+---
+<ContentPage title="Kubilitics Changelog and Release Notes" description="Release history and notes for Kubilitics, the open-source Kubernetes intelligence platform, with links to full notes on GitHub."
+  path="/changelog/" h1="Changelog" schema="WebPage" modified={SITE.latestVersionDate}
+  answer={`The latest Kubilitics release is v${SITE.latestVersion}, published ${SITE.latestVersionDate}.`}>
+  <p>Full release notes with every change are on <a href={SITE.repo + '/releases'} rel="noopener">GitHub Releases</a> and in <a href={SITE.repo + '/blob/main/CHANGELOG.md'} rel="noopener">CHANGELOG.md</a>.</p>
+  <h2>v{SITE.latestVersion} · {SITE.latestVersionDate}</h2>
+  <ul>
+    <li>Cluster health, capacity and dashboard cards now follow live reachability instead of remembered state.</li>
+    <li>Blast radius: per-target confidence scoring and fan-out de-duplication across service, ingress and consumer relationships.</li>
+    <li>Fixed pod detail and diagnose panel crashes on disconnected clusters; guarded resource metadata across 35 list pages.</li>
+    <li>Patched dependency CVEs across Go modules and frontend packages.</li>
+  </ul>
+</ContentPage>
