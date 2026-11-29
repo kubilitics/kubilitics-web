@@ -1,0 +1,28 @@
+---
+import ContentPage from '../../layouts/ContentPage.astro';
+const faqs = [
+  { q: 'What are the criticality levels?', a: 'Scores from 0 to 100 map to low (below 20), medium (20 to 44), high (45 to 69) and critical (70 and above).' },
+  { q: 'Why does a resource with no dependents score 0?', a: 'Severity is derived from impact and exposure. With nothing depending on the resource, severity is zero, so the multiplicative RPN is zero: nothing can break.' },
+];
+---
+<ContentPage title="How Kubilitics Criticality Scoring Works (FMEA RPN)" description="How Kubilitics computes Kubernetes criticality: resilience, exposure, recovery and impact combined with an FMEA-style Risk Priority Number and geometric mean."
+  path="/docs/blast-radius-scoring/" h1="How criticality scoring works" crumbs={[{ name: 'Docs', href: '/docs/' }]} schema="TechArticle" published="2026-11-29" modified="2026-11-29"
+  answer="Kubilitics scores each resource on resilience, exposure, recovery and impact, then combines them as an FMEA-style Risk Priority Number using a geometric mean, giving a 0 to 100 criticality score."
+  {faqs}>
+  <h2>Inputs</h2>
+  <ul>
+    <li><strong>Resilience:</strong> replicas, HPA and PDB of the workload (resolved to the owning workload for Pods and Services).</li>
+    <li><strong>Exposure:</strong> whether it is internet-facing through an Ingress and, when trace data is available, how much of the cluster’s traffic and how many consumers reach it.</li>
+    <li><strong>Recovery:</strong> how easily it comes back: whether a controller owns it, the workload kind (StatefulSets and DaemonSets recover more slowly) and replica headroom.</li>
+    <li><strong>Impact:</strong> size of the dependent cascade.</li>
+  </ul>
+  <h2>Formula</h2>
+  <pre><code>Occurrence = (100 − Resilience) / 100
+Detection  = (100 − Recovery)   / 100
+Severity   = (Impact × 0.6 + Exposure × 0.4) / 100
+Criticality = cbrt(Severity × Occurrence × Detection) × 100</code></pre>
+  <p>This is the Risk Priority Number approach from FMEA (IEC 60812, SAE J1739, AIAG-VDA). The geometric mean keeps the raw product from compressing too quickly and stops one strong dimension from masking a catastrophic one.</p>
+  <h2>Levels</h2>
+  <table><tr><th>Score</th><th>Level</th></tr><tr><td>0 – 19</td><td>Low</td></tr><tr><td>20 – 44</td><td>Medium</td></tr><tr><td>45 – 69</td><td>High</td></tr><tr><td>70 – 100</td><td>Critical</td></tr></table>
+  <p>See <a href="/features/blast-radius/">blast radius</a> and <a href="/features/risk-ranking/">risk ranking</a>.</p>
+</ContentPage>

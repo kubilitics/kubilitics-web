@@ -1,0 +1,20 @@
+---
+import ContentPage from '../layouts/ContentPage.astro';
+const terms = [
+  ['Blast radius', 'The set of resources, services and namespaces affected if a given Kubernetes resource fails or is changed.'],
+  ['Single point of failure (SPOF)', 'A component whose failure disrupts a system because no redundant alternative exists.'],
+  ['Articulation point', 'A node in a graph whose removal disconnects the graph. In a dependency graph, these are structural SPOFs. Found with Tarjan’s algorithm.'],
+  ['PodDisruptionBudget (PDB)', 'A Kubernetes object that limits how many pods of a workload can be voluntarily disrupted at once, for example during a node drain.'],
+  ['HorizontalPodAutoscaler (HPA)', 'A Kubernetes controller that scales the replica count of a workload based on metrics.'],
+  ['Risk Priority Number (RPN)', 'An FMEA technique that multiplies severity, occurrence and detection into a single risk number. Kubilitics uses a geometric mean variant.'],
+  ['FMEA', 'Failure Mode and Effects Analysis: a reliability engineering method for ranking failure risks (IEC 60812).'],
+  ['Criticality score', 'Kubilitics’ 0 to 100 score for how damaging the loss of a resource would be.'],
+  ['Topology', 'The graph of relationships between cluster resources, such as owners, selectors, volumes and scheduling.'],
+  ['Node drain', 'Evicting pods from a node so it can be maintained; pods scheduled there are rescheduled elsewhere if they can be.'],
+];
+---
+<ContentPage title="Kubernetes Resilience Glossary: Blast Radius, SPOF, PDB, RPN" description="Plain-English definitions: blast radius, single point of failure, articulation point, PodDisruptionBudget, HPA, FMEA and Risk Priority Number."
+  path="/glossary/" h1="Kubernetes resilience glossary" schema="WebPage" modified="2026-11-29"
+  answer="Definitions of the terms used across Kubilitics and Kubernetes resilience engineering.">
+  <dl>{terms.map(([t, d]) => <><dt id={t.toLowerCase().replace(/[^a-z0-9]+/g, '-')}><h3>{t}</h3></dt><dd>{d}</dd></>)}</dl>
+</ContentPage>

@@ -1,0 +1,29 @@
+---
+import ContentPage from '../../layouts/ContentPage.astro';
+const faqs = [
+  { q: 'What topology views does Kubilitics have?', a: 'Five: Cluster, Namespace, Workload, Resource-centric (BFS from any resource with configurable depth) and RBAC.' },
+  { q: 'Can I export the topology?', a: 'Yes, to PNG, SVG, JSON and CSV.' },
+  { q: 'How is the graph laid out?', a: 'The interface uses React Flow with the ELK layout engine, with semantic zoom so detail increases as you zoom in.' },
+];
+---
+<ContentPage
+  title="Kubernetes Topology Visualization, 5 Views | Kubilitics"
+  description="Interactive Kubernetes topology: cluster, namespace, workload, resource-centric and RBAC views with health indicators. Export to PNG, SVG, JSON or CSV."
+  path="/features/topology/" h1="Kubernetes topology visualization"
+  crumbs={[{ name: 'Features', href: '/features/' }]} schema="TechArticle" published="2026-11-29" modified="2026-11-29" image="/og/topology.png"
+  answer="Kubilitics draws your cluster as an interactive graph with five view modes (cluster, namespace, workload, resource-centric and RBAC), health indicators on every node, and export to PNG, SVG, JSON or CSV."
+  {faqs}>
+  <img class="shot" src="/screenshots/07-topology.png" alt="Kubilitics resource topology graph with labeled relationship edges and health indicators" width="1200" loading="eager" />
+  <h2>Five views</h2>
+  <ul>
+    <li><strong>Cluster:</strong> the whole cluster and all inferred relationships.</li>
+    <li><strong>Namespace:</strong> one namespace and the connections between its resources.</li>
+    <li><strong>Workload:</strong> Deployment → ReplicaSet → Pod → Container.</li>
+    <li><strong>Resource-centric:</strong> breadth-first traversal from any resource, with configurable depth.</li>
+    <li><strong>RBAC:</strong> ServiceAccount → Role → RoleBinding permission graph.</li>
+  </ul>
+  <h2>Relationships are inferred, not drawn by hand</h2>
+  <p>Edges come from owner references, label selectors, volume and environment references, NetworkPolicies and node scheduling. Because the same graph powers <a href="/features/blast-radius/">blast radius</a> and <a href="/features/spof-detection/">SPOF detection</a>, what you see is what the analysis uses.</p>
+  <h2>Export and share</h2>
+  <p>Export any view as PNG or SVG for documents and postmortems, or as JSON and CSV for further analysis.</p>
+</ContentPage>

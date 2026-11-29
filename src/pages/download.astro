@@ -1,0 +1,28 @@
+---
+import ContentPage from '../layouts/ContentPage.astro';
+import { SITE } from '../data/site';
+const faqs = [
+  { q: 'How do I install Kubilitics on macOS?', a: `Run brew tap ${SITE.brewTap} then brew install --cask kubilitics, or download the dmg from the GitHub releases page.` },
+  { q: 'How do I install Kubilitics on Windows or Linux?', a: 'Download the msi or exe (Windows) or the AppImage, deb or rpm (Linux) from the GitHub releases page.' },
+  { q: 'Can I run Kubilitics inside my cluster?', a: `Yes. helm install kubilitics ${SITE.helmChart} --namespace kubilitics --create-namespace.` },
+];
+---
+<ContentPage title="Download Kubilitics: macOS, Windows, Linux & Helm"
+  description="Download Kubilitics free for macOS, Windows and Linux, or install in-cluster with Helm. Homebrew: brew install --cask kubilitics."
+  path="/download/" h1={`Download Kubilitics v${SITE.latestVersion}`} schema="WebPage" modified={SITE.latestVersionDate}
+  answer="Kubilitics is free. Install the desktop app with Homebrew (macOS), an installer (Windows) or a package (Linux), or deploy it in-cluster with Helm."
+  {faqs}>
+  <p><a class="btn" href={SITE.releases} rel="noopener">Latest release on GitHub</a></p>
+  <h2>macOS</h2>
+  <pre><code>brew tap {SITE.brewTap}
+brew install --cask kubilitics</code></pre>
+  <p>Or download the <code>.dmg</code> from the releases page.</p>
+  <h2>Windows</h2><p>Download the <code>.msi</code> or <code>.exe</code> installer from the <a href={SITE.releases} rel="noopener">releases page</a>.</p>
+  <h2>Linux</h2><p>Download the <code>.AppImage</code>, <code>.deb</code> or <code>.rpm</code> from the <a href={SITE.releases} rel="noopener">releases page</a>.</p>
+  <h2>In-cluster (Helm)</h2>
+  <pre><code>helm install kubilitics {SITE.helmChart} \
+  --namespace kubilitics --create-namespace</code></pre>
+  <p>Requires Kubernetes 1.24+ and Helm 3.8+. See the <a href="/docs/install/">install guide</a> for ingress, storage and configuration.</p>
+  <h2>First launch</h2>
+  <p>Choose <strong>Personal</strong> to use your local kubeconfig, or <strong>Team Server</strong> to connect to a Helm install. Clusters in <code>~/.kube/config</code> are detected automatically.</p>
+</ContentPage>

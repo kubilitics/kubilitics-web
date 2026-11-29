@@ -1,0 +1,34 @@
+---
+import ContentPage from '../../layouts/ContentPage.astro';
+const faqs = [
+  { q: 'What is blast radius in Kubernetes?', a: 'Blast radius is the set of resources, services and namespaces that would be affected if a given Kubernetes resource fails or is changed. Kubilitics computes it from the live dependency graph of your cluster.' },
+  { q: 'How does Kubilitics calculate a criticality score?', a: 'Four sub-scores (resilience, exposure, recovery and impact) are combined with an FMEA-style Risk Priority Number using a geometric mean. The result is a 0–100 criticality score mapped to low, medium, high or critical.' },
+  { q: 'Can I simulate a failure before it happens?', a: 'Yes. The blast radius view includes a Simulate Failure mode that shows which dependents would be taken down if the selected resource disappeared.' },
+  { q: 'Which relationships does the dependency graph include?', a: 'Owner references, Service selectors, ConfigMap, Secret and PersistentVolumeClaim usage, PersistentVolume and StorageClass bindings, NetworkPolicy selectors and Pod-to-Node scheduling.' },
+  { q: 'Does it change anything in my cluster?', a: 'No. Blast radius analysis is read-only. Kubilitics reads cluster state through the Kubernetes API and never applies changes as part of analysis.' },
+];
+---
+<ContentPage
+  title="Kubernetes Blast Radius Analysis & Failure Simulation | Kubilitics"
+  description="See what breaks before it breaks. Kubilitics maps the dependency graph of any Kubernetes resource, scores its criticality and simulates failure. Free and open source."
+  path="/features/blast-radius/" h1="Kubernetes blast radius analysis"
+  crumbs={[{ name: 'Features', href: '/features/' }]} schema="TechArticle" modified="2026-11-29" published="2026-11-29" image="/og/blast-radius.png"
+  answer="Kubernetes blast radius is the set of workloads, services and namespaces affected when one resource fails or changes. Kubilitics computes it from your live cluster’s dependency graph, scores how critical the resource is, and lets you simulate its failure before you touch it."
+  {faqs}>
+  <img class="shot" src="/screenshots/08-blast-radius.png" alt="Kubilitics blast radius view showing criticality score, resilience rating and dependency graph for a Kubernetes resource" width="1200" loading="eager" />
+  <h2>The problem</h2>
+  <p><code>kubectl apply</code> tells you nothing about what else depends on the object you are changing. A ConfigMap can be mounted by pods in several deployments, a Service can front a single replica, and a node can host the only copy of something important. During an incident, engineers rebuild those chains by hand.</p>
+  <h2>What Kubilitics shows for any resource</h2>
+  <ul>
+    <li><strong>Cascade:</strong> every resource, service and namespace that depends on it, directly or transitively.</li>
+    <li><strong>Criticality score (0–100):</strong> low, medium, high or critical, with the sub-scores shown so you can see why.</li>
+    <li><strong>Resilience:</strong> replica count, HPA and PodDisruptionBudget posture of the workload behind it. For a Service, that is the workload it actually selects.</li>
+    <li><strong>Simulate Failure:</strong> highlights what goes down if the resource is removed.</li>
+    <li><strong>Recovery and exposure:</strong> whether a controller will bring it back and with how much replica headroom, and whether it is internet-facing through an Ingress (plus traffic weight when trace data exists).</li>
+  </ul>
+  <h2>How the score works</h2>
+  <p>Kubilitics uses the method behind FMEA (IEC 60812): severity, occurrence and detection are multiplied into a Risk Priority Number. Here, <em>occurrence</em> is derived from resilience, <em>detection</em> from recovery, and <em>severity</em> from impact and exposure. The three are combined with a geometric mean so one catastrophic dimension cannot be hidden by decent scores in the others. A resource with no dependents scores zero, because nothing can break.</p>
+  <h2>Where the graph comes from</h2>
+  <p>The dependency graph is built from live informers, not a one-time scan. Edges include owner references, Service selectors, ConfigMap and Secret usage, PVC, PV and StorageClass bindings, NetworkPolicy selectors, and Pod-to-Node scheduling, so a node drain shows exactly which pods would be lost.</p>
+  <p>Related: <a href="/features/spof-detection/">single point of failure detection</a>, <a href="/features/risk-ranking/">namespace risk ranking</a>, <a href="/features/topology/">topology views</a>. <a href="/download/">Download Kubilitics</a> and point it at a cluster.</p>
+</ContentPage>

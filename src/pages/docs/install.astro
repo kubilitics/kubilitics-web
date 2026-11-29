@@ -1,0 +1,41 @@
+---
+import ContentPage from '../../layouts/ContentPage.astro';
+import { SITE } from '../../data/site';
+const faqs = [
+  { q: 'What happens if my cluster has no default StorageClass?', a: 'The Helm chart detects this and falls back to a non-persistent emptyDir volume so the install still succeeds. The SQLite database is then wiped on pod restart, which is fine for evaluation but not production. Set persistence.storageClass explicitly for persistence.' },
+  { q: 'Does it work with GitOps tools like Argo CD?', a: 'Yes, but set persistence.storageClass explicitly, because automatic StorageClass detection needs a live cluster lookup that GitOps renderers usually disable.' },
+];
+---
+<ContentPage title="Install Kubilitics: Desktop, Homebrew and Helm Guide"
+  description="Step-by-step install of Kubilitics: desktop app, Homebrew, and Helm in-cluster with ingress, persistent storage and configuration options."
+  path="/docs/install/" h1="Install Kubilitics" crumbs={[{ name: 'Docs', href: '/docs/' }]} schema="TechArticle" modified="2026-11-29" published="2026-11-29"
+  answer="Install the desktop app with Homebrew or a release installer, or deploy in-cluster with the Helm chart (Kubernetes 1.24+, Helm 3.8+)."
+  {faqs}>
+  <h2>Desktop app</h2>
+  <pre><code>brew tap {SITE.brewTap}
+brew install --cask kubilitics</code></pre>
+  <p>Windows and Linux installers are on the <a href={SITE.releases} rel="noopener">releases page</a>.</p>
+  <h2>Helm (in-cluster)</h2>
+  <table><tr><th>Requirement</th><th>Version</th></tr><tr><td>Kubernetes</td><td>1.24 or newer</td></tr><tr><td>Helm</td><td>3.8 or newer (OCI)</td></tr><tr><td>StorageClass</td><td>A default one is recommended</td></tr></table>
+  <pre><code>helm install kubilitics {SITE.helmChart} \
+  --namespace kubilitics --create-namespace
+
+kubectl get pods -n kubilitics
+kubectl port-forward -n kubilitics svc/kubilitics 8190:8190</code></pre>
+  <h2>With ingress</h2>
+  <pre><code>helm install kubilitics {SITE.helmChart} \
+  --namespace kubilitics --create-namespace \
+  --set ingress.enabled=true \
+  --set ingress.hosts[0].host=kubilitics.example.com \
+  --set config.allowedOrigins="https://kubilitics.example.com"</code></pre>
+  <h2>Useful values</h2>
+  <table><tr><th>Value</th><th>Default</th><th>Purpose</th></tr>
+  <tr><td><code>service.port</code></td><td>8190</td><td>Backend port</td></tr>
+  <tr><td><code>database.type</code></td><td>sqlite</td><td>sqlite or postgresql</td></tr>
+  <tr><td><code>ingress.enabled</code></td><td>false</td><td>Create an Ingress</td></tr>
+  <tr><td><code>rbac.enabled</code></td><td>true</td><td>Create RBAC resources</td></tr>
+  <tr><td><code>persistence.enabled</code></td><td>true</td><td>Persistent SQLite storage</td></tr>
+  <tr><td><code>config.authMode</code></td><td>required</td><td>required, optional or disabled</td></tr>
+  <tr><td><code>serviceMonitor.enabled</code></td><td>false</td><td>Prometheus ServiceMonitor</td></tr></table>
+  <p>Run <code>helm show values {SITE.helmChart}</code> for the full list.</p>
+</ContentPage>

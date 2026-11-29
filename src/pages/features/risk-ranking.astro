@@ -1,0 +1,22 @@
+---
+import ContentPage from '../../layouts/ContentPage.astro';
+const faqs = [
+  { q: 'How are namespaces ranked?', a: 'By the highest criticality (RPN) score of any resource inside them, so one severe single point of failure is not diluted by many healthy workloads. SPOF, PDB and HPA signals are listed as top findings.' },
+  { q: 'Why use the maximum rather than an average?', a: 'Averaging hides outliers. A namespace with 19 healthy workloads and one severe SPOF should rank as risky, not as 95% fine.' },
+  { q: 'Where does the ranking appear?', a: 'In the intelligence views and in the resilience report, with the named top findings and reasons.' },
+];
+---
+<ContentPage
+  title="Kubernetes Namespace Risk Ranking & Resilience Report | Kubilitics"
+  description="Rank Kubernetes namespaces by real risk. Kubilitics uses the worst criticality score, SPOFs and missing PDB/HPA coverage so one severe weakness is never averaged away."
+  path="/features/risk-ranking/" h1="Kubernetes namespace risk ranking"
+  crumbs={[{ name: 'Features', href: '/features/' }]} schema="TechArticle" published="2026-11-29" modified="2026-11-29" image="/og/risk-ranking.png"
+  answer="Kubilitics ranks namespaces by their worst criticality score, not an average, so a single severe single point of failure is never diluted by many healthy workloads. Each ranking lists the named findings behind it."
+  {faqs}>
+  <h2>Worst-case, not average</h2>
+  <p>The namespace risk score takes the maximum RPN criticality score among its resources, then layers in SPOF, PodDisruptionBudget and HPA signals. This avoids the classic averaging error where nineteen healthy workloads mask one that would take the namespace down.</p>
+  <h2>Named findings</h2>
+  <p>Each ranked namespace lists its top findings: the resource, why it was flagged (for example single point of failure, no PDB, no HPA) and its score. That makes the output usable in a review meeting without opening every resource.</p>
+  <h2>Part of one scoring system</h2>
+  <p>Risk ranking reuses the same data as <a href="/features/blast-radius/">blast radius</a> criticality and <a href="/features/spof-detection/">SPOF detection</a>, so the three views always agree.</p>
+</ContentPage>

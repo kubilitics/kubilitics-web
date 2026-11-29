@@ -1,0 +1,23 @@
+---
+import ContentPage from '../../layouts/ContentPage.astro';
+---
+<ContentPage title="Aptakube Alternative: Free Open-Source Desktop" description="A free, open-source alternative to Aptakube: Kubilitics offers multi-cluster desktop management plus blast radius, SPOF detection and topology." path="/compare/aptakube-alternative/" h1="An Aptakube alternative: Kubilitics" crumbs={[{ name: 'Compare', href: '/compare/' }]}
+  schema="WebPage" published="2026-11-29" modified="2026-11-29"
+  answer="Kubilitics is a free, open-source multi-cluster Kubernetes desktop app, a possible alternative to Aptakube. It adds blast radius analysis, SPOF detection, topology export and an optional in-cluster Helm deployment.">
+  <table><tr><th></th><th>Kubilitics</th><th>Aptakube</th></tr>
+  <tr><td>License and price</td><td>Apache-2.0, free</td><td>Commercial desktop app; see their site for pricing</td></tr>
+  <tr><td>Form factor</td><td>Desktop and Helm in-cluster</td><td>Desktop application</td></tr>
+  <tr><td>Multi-cluster</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>Blast radius and SPOF detection</td><td>Built in</td><td>Not a documented core feature</td></tr>
+  <tr><td>Source available</td><td>Yes, on GitHub</td><td>No</td></tr></table>
+  <h2>Choose Kubilitics when</h2>
+  <ul>
+    <li>You want to know what a change or failure will affect before it happens.</li>
+    <li>You want single point of failure findings and risk ranking without building dashboards.</li>
+    <li>You want one open-source tool for both a desktop app and a team Helm deployment.</li>
+  </ul>
+  <h2>Choose Aptakube when</h2>
+  <ul><li>You want a vendor-supported commercial product with its own support terms.</li></ul>
+  <p class="muted">Information about other products comes from their public documentation and may change. Found an error? <a href="https://github.com/vellankikoti/kubilitics/issues" rel="noopener">Tell us</a>.</p>
+  <p><a class="btn" href="/download/">Try Kubilitics free</a></p>
+</ContentPage>

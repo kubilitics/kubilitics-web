@@ -1,0 +1,21 @@
+---
+import ContentPage from '../layouts/ContentPage.astro';
+import { SITE } from '../data/site';
+---
+<ContentPage title="Kubilitics Quick Facts" description="Machine- and human-readable facts about Kubilitics: what it is, license, platforms, latest version, install commands and key features."
+  path="/facts/" h1="Kubilitics quick facts" schema="WebPage" modified="2026-11-29"
+  answer="Kubilitics is an open-source Kubernetes blast radius, dependency and risk intelligence platform with a desktop app and Helm chart.">
+  <table>
+    <tr><th>Name</th><td>{SITE.name}</td></tr>
+    <tr><th>Category</th><td>Kubernetes management and intelligence platform</td></tr>
+    <tr><th>Website</th><td>{SITE.url}</td></tr>
+    <tr><th>Source</th><td><a href={SITE.repo} rel="noopener">{SITE.repo}</a></td></tr>
+    <tr><th>License</th><td>Apache-2.0</td></tr>
+    <tr><th>Latest release</th><td>v{SITE.latestVersion} ({SITE.latestVersionDate})</td></tr>
+    <tr><th>Platforms</th><td>macOS, Windows, Linux; Kubernetes 1.24+ via Helm 3.8+</td></tr>
+    <tr><th>Homebrew</th><td><code>brew tap {SITE.brewTap} &amp;&amp; brew install --cask kubilitics</code></td></tr>
+    <tr><th>Helm</th><td><code>helm install kubilitics {SITE.helmChart}</code></td></tr>
+    <tr><th>Key features</th><td>Blast radius analysis, SPOF detection, topology (5 views), risk ranking, multi-cluster, 70+ resource types, AI assistant</td></tr>
+    <tr><th>Price</th><td>Free</td></tr>
+  </table>
+</ContentPage>
