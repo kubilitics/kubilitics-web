@@ -1,0 +1,78 @@
+---
+import ContentPage from '../layouts/ContentPage.astro';
+import { SITE } from '../data/site';
+---
+<ContentPage title="Kubilitics Privacy Policy" description="What the Kubilitics desktop app stores on your computer, what it sends over the network, and what its optional AI assistant shares with the AI provider you choose."
+  path="/privacy/" h1="Privacy Policy" schema="WebPage" modified="2026-12-14"
+  answer="Kubilitics collects no telemetry and has no servers of its own that receive your data. It stores your cluster settings, credentials and AI conversations on your own computer. If you turn on the optional AI assistant, your prompts and the cluster information it looks up are sent to the AI provider you choose.">
+
+  <p><strong>Effective date:</strong> 14 December 2026. This policy covers the Kubilitics desktop app for macOS, Windows and Linux, including its bundled background services (the Kubilitics backend, the AI service and kcli). It applies to every installation channel, including winget, Homebrew and the downloads on GitHub.</p>
+
+  <h2>Who we are</h2>
+  <p>Kubilitics is an open-source project released under the Apache-2.0 license. “We” means the Kubilitics maintainers. The source code is public at <a href={SITE.repo} rel="noopener">GitHub</a>, so anything this policy says can be checked against the code.</p>
+
+  <h2>The short version</h2>
+  <ul>
+    <li>We do not run any service that receives data from the app. We have no accounts, no analytics, no usage tracking, no crash reporting and no advertising.</li>
+    <li>The app talks to your Kubernetes clusters directly from your computer, using your own kubeconfig.</li>
+    <li>What the app saves stays in files on your computer.</li>
+    <li>The AI assistant is optional and off until you connect an AI provider. When it is on, it sends your questions and related cluster information to that provider.</li>
+  </ul>
+
+  <h2>What the app stores on your computer</h2>
+  <p>Kubilitics persists the following, only on the computer where it runs:</p>
+  <ul>
+    <li><strong>Cluster and profile information:</strong> cluster names, kubeconfig contexts, the path to your kubeconfig file, API server addresses, Kubernetes versions, connection status, projects and app settings. Your kubeconfig file itself stays where it is; Kubilitics reads it but does not copy its credentials into its own database.</li>
+    <li><strong>Cached cluster data:</strong> data the app keeps so its views load quickly, such as metrics history and topology snapshots, and, where enabled, pod logs kept for search.</li>
+    <li><strong>AI provider credentials:</strong> if you enter an API key for an AI provider, it is encrypted with AES-256-GCM and saved in a file that only your user account can read. The key is never shown back in the app's interface.</li>
+    <li><strong>AI assistant history:</strong> conversations, investigation steps, the tools the assistant ran and token usage, so you can see past answers and budgets.</li>
+  </ul>
+  <p>Where the files are:</p>
+  <ul>
+    <li><strong>Windows:</strong> <code>%LOCALAPPDATA%\kubilitics\</code> (databases) and <code>%APPDATA%\kubilitics\</code> (settings and encrypted keys)</li>
+    <li><strong>macOS:</strong> <code>~/Library/Application Support/kubilitics/</code></li>
+    <li><strong>Linux:</strong> <code>~/.local/share/kubilitics/</code> and <code>~/.config/kubilitics/</code></li>
+  </ul>
+
+  <h2>What the app sends over the network</h2>
+  <ul>
+    <li><strong>Your Kubernetes clusters:</strong> the app connects to the API servers in your kubeconfig, using the credentials there, to read and change cluster resources at your request. This traffic goes between your computer and your cluster only.</li>
+    <li><strong>Update check:</strong> the app asks GitHub whether a newer release exists. GitHub receives your IP address and the request, as with any download; no other information is sent. GitHub's own privacy statement applies to that request.</li>
+    <li><strong>Connectivity check:</strong> to show whether you are online, the app may send a plain request with no data in it to www.google.com, 1.1.1.1 or 8.8.8.8. Those services see your IP address.</li>
+    <li><strong>AI provider, only if you connect one:</strong> see the next section.</li>
+    <li><strong>Services you set up yourself:</strong> if you add Helm chart repositories, or notification channels such as Slack, PagerDuty or Opsgenie, the app sends to them what you configure it to send.</li>
+  </ul>
+
+  <h2>The optional AI assistant</h2>
+  <p>The assistant does nothing until you choose a provider and, for hosted providers, enter an API key. Supported providers include OpenAI, Anthropic, OpenAI-compatible services such as Together AI, Groq and OpenRouter, and Ollama.</p>
+  <p>When you use it, Kubilitics sends the provider:</p>
+  <ul>
+    <li>your questions and the earlier messages in the same conversation;</li>
+    <li>information the assistant reads from your cluster to answer you, such as resource names and specifications, YAML, events, logs and metrics.</li>
+  </ul>
+  <p>Before cluster information is sent, Kubilitics removes values that look like secrets, such as fields named password, token or api_key and strings shaped like known access keys. This filtering is best effort and cannot catch every sensitive value, so connect a hosted provider only for clusters whose data you are allowed to share with it.</p>
+  <p>The provider handles that data under its own terms and privacy policy, including how long it keeps it. Kubilitics has no agreement with any provider on your behalf; you use your own account and API key. If you use Ollama on your own computer, nothing leaves it.</p>
+
+  <h2>Third parties</h2>
+  <p>Kubilitics has no subprocessors: we receive no data from the app, so nobody processes it for us. The only third parties that receive data are the ones you choose to connect, as listed above.</p>
+
+  <h2>How long data is kept, and how to delete it</h2>
+  <ul>
+    <li>Data stored by the app stays on your computer until you delete it.</li>
+    <li>You can remove a cluster in Settings, delete AI conversations in the app, and remove or replace an AI provider key in the AI settings.</li>
+    <li>To remove everything, quit the app and delete the folders listed above. Uninstalling the app may leave these folders in place.</li>
+    <li>Data you sent to an AI provider is kept according to that provider's policy; ask the provider to delete it.</li>
+  </ul>
+
+  <h2>Your choices and consent</h2>
+  <p>Nothing is sent to an AI provider unless you connect one and use the assistant. You can stop at any time by removing the provider in Settings. There is no setting for telemetry because the app collects none.</p>
+
+  <h2>Children</h2>
+  <p>Kubilitics is a tool for Kubernetes operators and is not directed at children.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>We will publish any change on this page and update the effective date. The history of this page is public in the website's source repository.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about this policy: open an issue at <a href={`${SITE.repo}/issues`} rel="noopener">GitHub issues</a>.</p>
+</ContentPage>
