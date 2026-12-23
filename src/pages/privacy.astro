@@ -3,17 +3,17 @@ import ContentPage from '../layouts/ContentPage.astro';
 import { SITE } from '../data/site';
 ---
 <ContentPage title="Kubilitics Privacy Policy" description="What the Kubilitics desktop app stores on your computer, what it sends over the network, and what its optional AI assistant shares with the AI provider you choose."
-  path="/privacy/" h1="Privacy Policy" schema="WebPage" modified="2026-12-14"
-  answer="Kubilitics collects no telemetry and has no servers of its own that receive your data. It stores your cluster settings, credentials and AI conversations on your own computer. If you turn on the optional AI assistant, your prompts and the cluster information it looks up are sent to the AI provider you choose.">
+  path="/privacy/" h1="Privacy Policy" schema="WebPage" modified="2026-12-22"
+  answer="Kubilitics shares no usage data unless you opt in, and in the builds we publish today it has nowhere to send it. It stores your cluster settings, credentials and AI conversations on your own computer. If you turn on the optional AI assistant, your prompts and the cluster information it looks up are sent to the AI provider you choose.">
 
-  <p><strong>Effective date:</strong> 14 December 2026. This policy covers the Kubilitics desktop app for macOS, Windows and Linux, including its bundled background services (the Kubilitics backend, the AI service and kcli). It applies to every installation channel, including winget, Homebrew and the downloads on GitHub.</p>
+  <p><strong>Effective date:</strong> 22 December 2026. This policy covers the Kubilitics desktop app for macOS, Windows and Linux, including its bundled background services (the Kubilitics backend, the AI service and kcli). It applies to every installation channel, including winget, Homebrew and the downloads on GitHub.</p>
 
   <h2>Who we are</h2>
   <p>Kubilitics is an open-source project released under the Apache-2.0 license. “We” means the Kubilitics maintainers. The source code is public at <a href={SITE.repo} rel="noopener">GitHub</a>, so anything this policy says can be checked against the code.</p>
 
   <h2>The short version</h2>
   <ul>
-    <li>We do not run any service that receives data from the app. We have no accounts, no analytics, no usage tracking, no crash reporting and no advertising.</li>
+    <li>We have no accounts and no advertising. The app asks once whether you want to share anonymous usage data and error reports. That stays off unless you opt in, and our current builds send nothing even if you do. Details are below.</li>
     <li>The app talks to your Kubernetes clusters directly from your computer, using your own kubeconfig.</li>
     <li>What the app saves stays in files on your computer.</li>
     <li>The AI assistant is optional and off until you connect an AI provider. When it is on, it sends your questions and related cluster information to that provider.</li>
@@ -53,8 +53,13 @@ import { SITE } from '../data/site';
   <p>Before cluster information is sent, Kubilitics removes values that look like secrets, such as fields named password, token or api_key and strings shaped like known access keys. This filtering is best effort and cannot catch every sensitive value, so connect a hosted provider only for clusters whose data you are allowed to share with it.</p>
   <p>The provider handles that data under its own terms and privacy policy, including how long it keeps it. Kubilitics has no agreement with any provider on your behalf; you use your own account and API key. If you use Ollama on your own computer, nothing leaves it.</p>
 
+  <h2>Optional usage data and error reports</h2>
+  <p>The first time you open Kubilitics, it asks whether you want to share anonymous usage data to help improve the app. Nothing is shared unless you tick the agreement box and press Accept. Decline leaves it off. You can change your choice at any time in Settings, under Analytics &amp; Usage Data.</p>
+  <p>If you opt in, the app is built to send error reports to Sentry, an error-tracking service. A report holds the error message and where in the code it happened, the app version, your operating system, the app screen you were on and your recent steps in the app, with Sentry's collection of personal information switched off. Screen addresses and recent steps can include cluster, namespace or resource names.</p>
+  <p>Error reporting only works when a Sentry project is set in the build. The builds we publish today, including the ones on winget, have none set, so nothing is sent even if you opt in. The consent screen also mentions feature usage counts; the app does not collect those today. Before any release starts sending data, we will update this page to name what is sent, who receives it and how long it is kept.</p>
+
   <h2>Third parties</h2>
-  <p>Kubilitics has no subprocessors: we receive no data from the app, so nobody processes it for us. The only third parties that receive data are the ones you choose to connect, as listed above.</p>
+  <p>Kubilitics has no subprocessors today: we receive no data from the app, so nobody processes it for us. If error reporting is ever switched on, Sentry would process the reports for us, and this page will say so first. The only third parties that receive data are the ones you choose to connect, as listed above.</p>
 
   <h2>How long data is kept, and how to delete it</h2>
   <ul>
@@ -65,7 +70,7 @@ import { SITE } from '../data/site';
   </ul>
 
   <h2>Your choices and consent</h2>
-  <p>Nothing is sent to an AI provider unless you connect one and use the assistant. You can stop at any time by removing the provider in Settings. There is no setting for telemetry because the app collects none.</p>
+  <p>Nothing is sent to an AI provider unless you connect one and use the assistant. You can stop at any time by removing the provider in Settings. Sharing usage data and error reports is off unless you opt in, and you can turn it off at any time in Settings.</p>
 
   <h2>Children</h2>
   <p>Kubilitics is a tool for Kubernetes operators and is not directed at children.</p>
