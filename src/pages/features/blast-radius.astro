@@ -16,6 +16,7 @@ const faqs = [
   answer="Kubernetes blast radius is the set of workloads, services and namespaces affected when one resource fails or changes. Kubilitics computes it from your live cluster’s dependency graph, scores how critical the resource is, and lets you simulate its failure before you touch it."
   {faqs}>
   <img class="shot" src="/screenshots/08-blast-radius.png" alt="Kubilitics blast radius view showing criticality score, resilience rating and dependency graph for a Kubernetes resource" width="1200" loading="eager" />
+  <p class="notice"><strong>Experimental:</strong> this feature is off by default in the desktop app. Turn it on in <strong>Settings → Experimental features</strong>. It will be released when it meets the same bar as the rest of the app.</p>
   <h2>The problem</h2>
   <p><code>kubectl apply</code> tells you nothing about what else depends on the object you are changing. A ConfigMap can be mounted by pods in several deployments, a Service can front a single replica, and a node can host the only copy of something important. During an incident, engineers rebuild those chains by hand.</p>
   <h2>What Kubilitics shows for any resource</h2>

@@ -13,6 +13,7 @@ const faqs = [
   crumbs={[{ name: 'Features', href: '/features/' }]} schema="TechArticle" published="2026-11-29" modified="2026-11-29" image="/og/risk-ranking.png"
   answer="Kubilitics ranks namespaces by their worst criticality score, not an average, so a single severe single point of failure is never diluted by many healthy workloads. Each ranking lists the named findings behind it."
   {faqs}>
+  <p class="notice"><strong>Experimental:</strong> this feature is off by default in the desktop app. Turn it on in <strong>Settings → Experimental features</strong>. It will be released when it meets the same bar as the rest of the app.</p>
   <h2>Worst-case, not average</h2>
   <p>The namespace risk score takes the maximum RPN criticality score among its resources, then layers in SPOF, PodDisruptionBudget and HPA signals. This avoids the classic averaging error where nineteen healthy workloads mask one that would take the namespace down.</p>
   <h2>Named findings</h2>

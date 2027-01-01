@@ -18,7 +18,7 @@ Kubilitics is free and open source (${SITE.license}). Latest release: v${SITE.la
 
 ## Install
 - [Download](${u('/download/')}): macOS (Homebrew, dmg), Windows (msi, exe), Linux (AppImage, deb, rpm)
-- [Install guide](${u('/docs/install/')}): desktop and Helm in-cluster (Kubernetes 1.24+, Helm 3.8+)
+- [Install guide](${u('/docs/install/')}): desktop app (in-cluster Helm deployment is not supported in the current release)
 
 ## Docs
 - [Documentation index](${u('/docs/')})

@@ -9,6 +9,7 @@ const faqs = [
   path="/docs/blast-radius-scoring/" h1="How criticality scoring works" crumbs={[{ name: 'Docs', href: '/docs/' }]} schema="TechArticle" published="2026-11-29" modified="2026-11-29"
   answer="Kubilitics scores each resource on resilience, exposure, recovery and impact, then combines them as an FMEA-style Risk Priority Number using a geometric mean, giving a 0 to 100 criticality score."
   {faqs}>
+  <p class="notice"><strong>Experimental:</strong> this feature is off by default in the desktop app. Turn it on in <strong>Settings → Experimental features</strong>. It will be released when it meets the same bar as the rest of the app.</p>
   <h2>Inputs</h2>
   <ul>
     <li><strong>Resilience:</strong> replicas, HPA and PDB of the workload (resolved to the owning workload for Pods and Services).</li>

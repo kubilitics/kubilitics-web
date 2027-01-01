@@ -12,9 +12,10 @@ ${SITE.shortDescription}
 - Source: ${SITE.repo}
 - License: ${SITE.license}
 - Latest release: v${SITE.latestVersion} (${SITE.latestVersionDate})
-- Platforms: macOS, Windows, Linux (desktop); Kubernetes 1.24+ with Helm 3.8+ (in-cluster)
+- Platforms: desktop app; macOS tested, Windows and Linux installers published but not yet validated. In-cluster Helm deployment and the web app are not supported in the current release.
+- Experimental (off by default): blast radius, SPOF detection, risk ranking and the Insights section
 - Homebrew: brew tap ${SITE.brewTap} && brew install --cask kubilitics
-- Helm: helm install kubilitics ${SITE.helmChart} --namespace kubilitics --create-namespace
+- Helm: not supported in the current release
 - Price: free
 
 ## What it does

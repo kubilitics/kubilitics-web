@@ -3,10 +3,10 @@ import ContentPage from '../../layouts/ContentPage.astro';
 ---
 <ContentPage title="Headlamp vs Kubilitics: Kubernetes UI Comparison" description="Headlamp vs Kubilitics compared: both open-source Kubernetes UIs. Headlamp is extensible; Kubilitics adds blast radius, SPOF detection and risk ranking." path="/compare/headlamp-vs-kubilitics/" h1="Headlamp vs Kubilitics" crumbs={[{ name: 'Compare', href: '/compare/' }]}
   schema="WebPage" published="2026-11-29" modified="2026-11-29"
-  answer="Headlamp and Kubilitics are both open-source Kubernetes UIs that run as a desktop app or in-cluster. Headlamp focuses on extensibility through plugins; Kubilitics focuses on analysis: blast radius, single point of failure detection and risk ranking.">
+  answer="Headlamp and Kubilitics are both open-source Kubernetes UIs. Headlamp runs as a desktop app or in-cluster; Kubilitics runs as a desktop app. Headlamp focuses on extensibility through plugins; Kubilitics focuses on analysis: blast radius, single point of failure detection and risk ranking, which are experimental and off by default.">
   <table><tr><th></th><th>Kubilitics</th><th>Headlamp</th></tr>
   <tr><td>License</td><td>Apache-2.0</td><td>Apache-2.0</td></tr>
-  <tr><td>Form factor</td><td>Desktop and Helm in-cluster</td><td>Desktop and in-cluster web</td></tr>
+  <tr><td>Form factor</td><td>Desktop application</td><td>Desktop and in-cluster web</td></tr>
   <tr><td>Extensibility</td><td>Core features built in</td><td>Plugin system</td></tr>
   <tr><td>Blast radius and failure simulation</td><td>Built in</td><td>Not a documented core feature</td></tr>
   <tr><td>SPOF detection and risk ranking</td><td>Built in</td><td>Not a documented core feature</td></tr>
@@ -15,7 +15,6 @@ import ContentPage from '../../layouts/ContentPage.astro';
   <ul>
     <li>You want to know what a change or failure will affect before it happens.</li>
     <li>You want single point of failure findings and risk ranking without building dashboards.</li>
-    <li>You want one open-source tool for both a desktop app and a team Helm deployment.</li>
   </ul>
   <h2>Choose Headlamp when</h2>
   <ul><li>You want a plugin ecosystem and to build custom UI extensions.</li><li>You want a project governed within the wider Kubernetes community.</li></ul>

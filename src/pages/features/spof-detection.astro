@@ -14,6 +14,7 @@ const faqs = [
   crumbs={[{ name: 'Features', href: '/features/' }]} schema="TechArticle" published="2026-11-29" modified="2026-11-29" image="/og/spof-detection.png"
   answer="A Kubernetes single point of failure is a resource whose loss takes something down with no fallback. Kubilitics finds them with two checks: graph articulation points in your dependency graph, and capacity checks for single-replica workloads without an HPA or PodDisruptionBudget."
   {faqs}>
+  <p class="notice"><strong>Experimental:</strong> this feature is off by default in the desktop app. Turn it on in <strong>Settings → Experimental features</strong>. It will be released when it meets the same bar as the rest of the app.</p>
   <h2>Two complementary checks</h2>
   <h3>1. Topological: articulation points</h3>
   <p>Kubilitics builds a dependency graph of the cluster and runs Tarjan’s articulation-point algorithm. A node is an articulation point when removing it disconnects part of the graph. Examples: a shared ConfigMap consumed by many workloads, or a node that is the only scheduling target for a set of pods.</p>

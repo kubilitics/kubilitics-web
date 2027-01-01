@@ -2,9 +2,9 @@
 import Base from '../layouts/Base.astro';
 import { SITE } from '../data/site';
 const faqs = [
-  { q: 'What is Kubilitics?', a: 'Kubilitics is an open-source Kubernetes platform (Apache-2.0) that adds an intelligence layer to cluster management: blast radius analysis, single point of failure detection, topology visualization and namespace risk ranking. It runs as a desktop app or in-cluster via Helm.' },
+  { q: 'What is Kubilitics?', a: 'Kubilitics is an open-source Kubernetes platform (Apache-2.0) that adds an intelligence layer to cluster management: blast radius analysis, single point of failure detection, topology visualization and namespace risk ranking. It runs as a desktop app. Blast radius, SPOF detection and risk ranking are experimental and off by default.' },
   { q: 'Is Kubilitics free?', a: 'Yes. Kubilitics is open source under the Apache-2.0 license and free to download and use.' },
-  { q: 'Which platforms does Kubilitics run on?', a: 'The desktop app is available for macOS (dmg, Homebrew), Windows (msi/exe) and Linux (AppImage, deb, rpm). A Helm chart deploys it in-cluster for browser access.' },
+  { q: 'Which platforms does Kubilitics run on?', a: 'The desktop app is available for macOS (dmg, Homebrew), Windows (msi/exe) and Linux (AppImage, deb, rpm). macOS is the tested platform; the Windows and Linux installers are published but not yet validated. In-cluster Helm deployment is not supported in the current release.' },
   { q: 'Which clusters does it work with?', a: 'Any cluster reachable through a kubeconfig, including Docker Desktop, EKS, AKS, GKE, k3s, kind, Minikube and Rancher/RKE2.' },
   { q: 'How is Kubilitics different from Lens or Headlamp?', a: 'Lens and Headlamp are general Kubernetes UIs. Kubilitics adds an analysis layer on top: blast radius, SPOF detection and risk ranking from a live dependency graph. See the comparison pages for details.' },
 ];
@@ -21,11 +21,11 @@ const app = {
 const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 ---
 <Base title="Kubilitics: Kubernetes Blast Radius & Dependency Intelligence"
-  description="Open-source Kubernetes platform that shows blast radius, finds single points of failure and ranks risk. Desktop app and Helm install. Free, Apache-2.0."
+  description="Open-source Kubernetes platform that shows blast radius, finds single points of failure and ranks risk (experimental). Desktop app. Free, Apache-2.0."
   path="/" jsonLd={[app, faq]}>
   <section class="hero"><div class="wrap">
     <h1>Know what breaks <span class="grad">before it breaks.</span></h1>
-    <p class="lede">Kubilitics is the open-source Kubernetes platform that maps every dependency in your cluster, shows the blast radius of any resource, finds single points of failure and ranks your risk. Desktop app or in-cluster with Helm.</p>
+    <p class="lede">Kubilitics is the open-source Kubernetes platform that maps every dependency in your cluster, shows the blast radius of any resource, finds single points of failure and ranks your risk. It runs as a desktop app; the blast radius and risk features are experimental and off by default.</p>
     <div class="cta"><a class="btn" href="/download/">Download for free</a><a class="btn ghost" href="/features/blast-radius/">See blast radius</a></div>
     <p class="muted" style="margin-top:18px">v{SITE.latestVersion} · Apache-2.0 · macOS, Windows, Linux</p>
   </div></section>
@@ -35,7 +35,7 @@ const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: 
   <section class="block"><div class="wrap">
     <h2>An intelligence layer for Kubernetes</h2>
     <div class="grid">
-      <a class="card" href="/features/blast-radius/"><h3>Blast radius</h3><p>Cascade of dependents, criticality score and failure simulation for any resource.</p></a>
+      <a class="card" href="/features/blast-radius/"><h3>Blast radius</h3><p>Cascade of dependents, criticality score and failure simulation for any resource. Experimental, off by default.</p></a>
       <a class="card" href="/features/spof-detection/"><h3>SPOF detection</h3><p>Articulation points, single replicas, missing PDB and HPA, with fixes.</p></a>
       <a class="card" href="/features/topology/"><h3>Topology</h3><p>Five live views. Export PNG, SVG, JSON, CSV.</p></a>
       <a class="card" href="/features/risk-ranking/"><h3>Risk ranking</h3><p>Namespaces ranked by worst case, not averages.</p></a>
@@ -46,7 +46,7 @@ const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: 
     <p class="lede">Multi-cluster switching, 70+ resource types, logs, metrics, an in-app terminal and an AI assistant, so you do not need a second tool.</p>
     <div class="grid">
       <div class="card"><h3>Desktop</h3><p>Signed apps for macOS, Windows and Linux. Reads your kubeconfig; clusters appear instantly.</p></div>
-      <div class="card"><h3>In-cluster</h3><p>Install with Helm for team access from a browser, with SSO and audit logging.</p></div>
+      <div class="card"><h3>In-cluster</h3><p>Not supported in the current release. The desktop app is the supported way to run Kubilitics.</p></div>
       <div class="card"><h3>Open source</h3><p>Apache-2.0. Read the code, file issues, contribute on GitHub.</p></div>
     </div>
     <div class="cta" style="margin-top:28px"><a class="btn ghost" href="/compare/">Compare with Lens, Headlamp, Aptakube</a><a class="btn ghost" href="/docs/">Read the docs</a></div>
